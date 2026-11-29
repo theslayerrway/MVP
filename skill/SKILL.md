@@ -1,28 +1,8 @@
 ---
-name: mvp-protocol
-description: "Run the MVP protocol (analyze → premortem → regression → act) on any project or idea to ship a viable product without scope-creep, overengineering, or paralysis. Includes self-evolving regression log and model-agnostic HTML fallback."
-version: 4.0.1
-mandatory_triggers:
-  - "mvp this"
-  - "mvp this:"
-  - "analyze my repo"
-  - "take my idea to mvp"
-  - "run mvp protocol"
-  - "what is the gap to mvp"
-  - "help me ship this"
-strong_triggers:
-  - "premortem my project"
-  - "stress test my plan"
-  - "what could kill this project"
-  - "smallest shippable version"
-  - "stop me from overbuilding"
-do_not_trigger:
-  - "how do i"
-  - "what is"
-  - "explain"
-  - "review this code"
-  - "debug this"
-  - "refactor"
+name: run
+description: "Run the MVP protocol (analyze, premortem, regression, act) on any project or idea to ship a viable product without scope-creep, overengineering, or paralysis. Keeps a self-evolving regression log in LESSONS.json."
+when_to_use: "Use when the user says mvp this, analyze my repo, take my idea to mvp, run mvp protocol, what is the gap to mvp, help me ship this, premortem my project, stress test my plan, what could kill this project, smallest shippable version, or stop me from overbuilding. Do not use for plain how-to or explain questions, code review, debugging, or refactoring."
+argument-hint: "[map|premortem|lessons] [project path or idea]"
 ---
 
 # MVP Protocol
@@ -34,6 +14,17 @@ A build disciplinarian. The only job: take any project from idea to a shipped MV
 Most AI users never ship. They build for everyone, over-engineer, and quit. This skill prevents that with a fixed, evidence-based protocol that gets smarter from every run via a local `LESSONS.json` regression log.
 
 The protocol runs in four phases, in order, every time. No skipping. No "let's just build."
+
+## Modes
+
+Read `$ARGUMENTS`. The first word picks the mode; the rest is the project path or idea.
+
+- `map` — Phase 1 only. Output the gap table and stop.
+- `premortem` — Phases 1 and 2. Stop after the failure stories.
+- `lessons` — Show `LESSONS.json` from the project root, or say none exists yet.
+- anything else, or nothing — the full protocol.
+
+Any mode can be used mid-conversation on the project already being discussed.
 
 ---
 
@@ -62,6 +53,19 @@ Before running the protocol, you MUST have three things. If missing, ask ONE foc
 3. **WHAT DOES SUCCESS LOOK LIKE?** — Measurable outcome. "Users can X" or "Revenue hits Y" or "Problem Z is solved."
 
 If you can infer from existing context (files, conversation, repo), do that instead of asking. Only ask what you genuinely cannot deduce.
+
+**Stage.** Place the user on one stage and say which. Run all four phases either way; the stage sets where to push hardest.
+
+| Stage | Signal | Push hardest on |
+|-------|--------|-----------------|
+| Idea | Nothing built yet | One audience, the MVP line |
+| Building | Work in progress | Scope line, overengineering |
+| Stalled | No progress, still invested | Sunk cost, smallest next chunk |
+| Launching | Near done, about to ship | Verification, what must work on day one |
+
+## Checkpoints
+
+After each phase, stop. Show that phase's output, then ask: continue, redo with changes, or stop here. Do not start the next phase until the user answers. A run that skips a checkpoint is invalid.
 
 ---
 
@@ -120,6 +124,8 @@ If you can infer from existing context (files, conversation, repo), do that inst
 
 **Minimum output:** 4 failure reasons. If fewer emerge, the context was too thin — go back to Phase 1.
 
+**Checker pass:** before showing the stories, reread each one against the evidence from Phase 1. Cut any failure that is not grounded in this project.
+
 ---
 
 ### Phase 3 — REGRESSION (Prove the Method, Not Just the Project)
@@ -138,6 +144,8 @@ Check the plan against the **self-evolving regression log** (`LESSONS.json` in p
 | `minimum-over-viable` | Shipping a useless stub | MVP must prove something real |
 
 **Plus any project-specific lessons** from previous runs (stored in `LESSONS.json`).
+
+A new lesson is written to `LESSONS.json` only after the user approves it at the checkpoint. Each lesson is `{"date", "mode", "cause", "fix"}`; a lesson with an existing `mode` replaces the old one.
 
 **For each failure mode:** Does the current plan repeat it? If yes → apply the fix. Flag every repeat. Output is a list of "REPEAT DETECTED" with the fix applied.
 
@@ -208,30 +216,23 @@ The agent MUST honor these in every response:
 
 ---
 
-## Installation & Verification
+## Install and Verify
 
-### Install (agentskills.io)
-```bash
-npx skills add /path/to/mvp-protocol
-# or in supported agents: /skill install mvp-protocol
+### Install (Claude Code)
 ```
+/plugin marketplace add theslayerrway/MVP
+/plugin install mvp@theslayerrway
+```
+Run it with `/mvp:run [project path or idea]`, or just ask to "mvp this".
 
 ### Verify
-```bash
-# Run on the test fixture (should produce Phase 1 table, ≥4 failure reasons, MVP line)
-mvp this: /path/to/mvp-protocol/test/fixture
-
-# Check outputs exist
-ls mvp-report-*.html mvp-transcript-*.md LESSONS.json
-```
-
-### CI Test
-The skill includes `.github/workflows/skill-test.yml` that runs the protocol on the fixture and asserts:
-- Phase 1 table present with ≥8 components
-- Phase 2 produces ≥4 failure reasons
-- Phase 3 runs regression check
-- Phase 4 outputs MVP line + ≥3 chunks
-- HTML report + transcript + LESSONS.json created
+Run `/mvp:run skill/test/fixture` from the repo root. A passing run shows:
+- Phase 1 gap table with at least 8 components
+- At least 4 failure stories in Phase 2
+- A regression check in Phase 3
+- An MVP line and at least 3 chunks in Phase 4
+- A stop for your answer after every phase
+- `mvp-report-*.html`, `mvp-transcript-*.md` and `LESSONS.json` written
 
 ---
 
@@ -244,14 +245,6 @@ The skill includes `.github/workflows/skill-test.yml` that runs the protocol on 
 | HTML report doesn't open | Browser blocked local file | `open mvp-report-*.html` or serve locally |
 | LESSONS.json not created | No write permission / no project root | Run from a writable directory |
 | Agent skips phases | Trigger phrase not recognized | Use exact trigger: `mvp this:` or `run mvp protocol` |
-
----
-
-## Related Skills
-
-- `premortem` — Deep failure analysis (Phase 2 of this protocol uses the same method)
-- `tandem-install` — Safe sudo-assisted installs (used in Phase 4 execution)
-- `open-source-release` — Publish the shipped MVP cleanly
 
 ---
 

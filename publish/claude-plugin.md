@@ -4,10 +4,10 @@ How YOU get MVP in your Claude Code (real plugin marketplace):
 
 ## Install (one command)
 /plugin marketplace add theslayerrway/MVP
-/plugin install mvp@theslayerrway/MVP
+/plugin install mvp@theslayerrway
 
 That's it — the mvp skill is now available in your Claude Code sessions.
-Trigger it with: `mvp this: [your idea]`
+Run it with `/mvp:run [project path or idea]`, or say `mvp this: [your idea]`.
 
 ## What installs
 - `mvp` skill — the analyze → premortem → regression → act protocol

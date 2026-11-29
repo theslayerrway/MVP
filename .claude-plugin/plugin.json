@@ -1,0 +1,9 @@
+{
+  "name": "mvp",
+  "version": "4.1.0",
+  "description": "Analyze, premortem, regression, act: take any project from where it is to shipped.",
+  "author": { "name": "theslayerrway" },
+  "repository": "https://github.com/theslayerrway/MVP",
+  "license": "MIT",
+  "skills": "./skill"
+}

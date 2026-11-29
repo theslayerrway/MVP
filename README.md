@@ -24,18 +24,21 @@ Every phase has a mandatory human checkpoint.
 
 ## Use it
 
-**CLI**
-```bash
-pip install mvp-cli
-mvp-cli /path/to/your/project
+**Claude Code**
 ```
+/plugin marketplace add theslayerrway/MVP
+/plugin install mvp@theslayerrway
+```
+Then `/mvp:run [project path or idea]`, or just say "mvp this".
 
-**Web**
-Open `index.html`. Drop a file or `.zip`. Client-side only.
+Modes: `/mvp:run map` (gap table only), `/mvp:run premortem` (stops after the failure stories), `/mvp:run lessons` (shows your regression log). Works mid-conversation.
+
+**Any other AI**
+See `publish/` for ChatGPT, Gemini and Kimi.
 
 ## Model support
 
-Works with Claude, Gemini, Grok, OpenAI, and local models.
+The protocol is plain text, so any capable model can run it. The Claude Code plugin is the full version: it reads your files and writes the report.
 
 ## Outputs
 
