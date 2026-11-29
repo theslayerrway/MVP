@@ -1,0 +1,14 @@
+{
+  "name": "theslayerrway",
+  "description": "Tools by theslayerrway.",
+  "owner": {
+    "name": "theslayerrway"
+  },
+  "plugins": [
+    {
+      "name": "mvp",
+      "source": "./",
+      "description": "Analyze, premortem, regression, act: take any project from where it is to shipped."
+    }
+  ]
+}

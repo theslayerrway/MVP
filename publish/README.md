@@ -8,7 +8,7 @@ Install it where you already work.
 
 | Platform | Command / action |
 |----------|------------------|
-| Claude Code | `/plugin marketplace add theslayerrway/MVP` then `/plugin install mvp@theslayerrway/MVP` |
+| Claude Code | `/plugin marketplace add theslayerrway/MVP` then `/plugin install mvp@theslayerrway` |
 | Claude Desktop | download `mvp.dxt` from releases, double-click |
 | ChatGPT | open the GPT Store, search "MVP — From Chat to Product" |
 | Gemini | open the shared Gem, or paste `gemini-gem.md` into a new Gem |
