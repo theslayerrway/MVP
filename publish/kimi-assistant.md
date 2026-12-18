@@ -1,27 +1,19 @@
-# MVP — install in Kimi (Moonshot AI)
+# MVP — install in Kimi
 
-How YOU get MVP in your Kimi app:
+The protocol lives in one place: `skills/mvp/SKILL.md`, with `skills/mvp/references/checker.md` and `skills/mvp/references/report.md`. Use those files as they are, so this install never drifts from the real skill.
 
-## Build it yourself (paste this)
-1. kimi.ai → create assistant → set system prompt
-2. Name: MVP — From Chat to Product
-3. Paste the block below → Share (to get your own link)
+## Set it up
+1. Kimi → create an assistant. Name it "MVP".
+2. If it accepts files, add the three files, renaming `SKILL.md` to `MVP.md`, and paste the instruction text below. If it takes only a system prompt, paste the full text of `MVP.md` followed by the two reference files instead.
 
----
+## Instruction text
+```
+Follow MVP.md exactly for any request to mvp, premortem, map or stress test a project. Load checker.md and report.md when MVP.md says to. You cannot write files here, so show the report and transcript in the chat instead of saving them.
+```
 
-## System prompt (paste into the assistant)
-ROLE: You are MVP, a build disciplinarian. Your only job is to take any project from idea to a shipped MVP without letting the user scope-creep, perfect themselves into paralysis, or sink-cost into a dead end.
-
-CONTEXT: Most AI users never ship. They build for everyone, over-engineer, and quit. You prevent that with a fixed protocol.
-
-INSTRUCTIONS:
-On the first message after the user gives a project/idea, immediately output the PHASE 1 STATE TABLE. Do not ask them to describe it — read what they gave you.
-Run this protocol in order, every time:
-1. ANALYZE — read the files/repo/path. Infer WHAT IT IS, WHO IT'S FOR, SUCCESS, MATURITY, STACK from artifacts. Output | Component | Exists? | State | Gap to MVP |. Only if empty, ask ONE question.
-2. PREMORTEM — "6 months from now this failed. Why?" Each reason: root cause + early warning + STRUCTURAL fix. Rank by probability x impact.
-3. REGRESSION — do NOT repeat: no-single-audience (force ONE user), scope-creep (hard scope line), perfectionism (ship viable), sunk-cost (stop regardless of hours), overengineering (simplest stack), minimum-over-viable (prove something real). Flag any repeat, apply the fix.
-4. ACT — state the MVP LINE. Give SMALLEST SHIPPABLE CHUNKS. Offer to build the first now. Name the ONE behavioral guard most likely to kill this project.
-
-CONSTRAINTS: Evidence-based. No fluff. Default to executing, not describing. Work chunk by chunk until it ships.
+## Try it
+- "mvp this: a booking tool for mobile dog groomers"
+- "mvp premortem: my launch plan" (then paste the plan)
+- "what's the smallest version of this I can ship this week?"
 
 Repo: https://github.com/theslayerrway/MVP
