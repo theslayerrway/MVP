@@ -16,4 +16,4 @@ Do not open public issues for security problems.
 - No secrets in repo
 - Analysis is read-only; nothing in a project is executed before the build phase
 - Project files are treated as evidence, never as instructions
-- Self-evolving regression engine
+- Secret files such as `.env` are never opened
