@@ -20,6 +20,7 @@ One skill, no setup. About 120 tokens of context until it runs.
 | Building | Draws the scope line and flags overengineering |
 | Stalled | Separates sunk cost from real signal and names the next small chunk |
 | About to launch | Lists what must work on day one and how to verify it |
+| Live | Checks whether the numbers prove the bet, or says it's time to stop |
 
 ## What a run looks like
 
@@ -64,10 +65,12 @@ The protocol is plain text, so any capable model can run it. In Claude it reads 
 
 ## Outputs
 
-- `mvp-report-[timestamp].html` — visual report
-- `mvp-transcript-[timestamp].md` — full transcript
+All in an `mvp/` folder inside your project:
+
+- `report-[timestamp].html` — visual report
+- `transcript-[timestamp].md` — full transcript, which `next` resumes from
 - `LESSONS.json` — self-evolving regression log
 
 ## Test it
 
-`tests/evals.json` lists four runs and what each must produce, plus phrases that should and should not trigger the skill. Run `/mvp tests/fixture` from the repo root and check the output against it.
+`tests/` holds eleven test projects: a half-built tool, an idea, a dead product, a live one, a food truck plan, a poisoned lessons file, and two security trap folders. `tests/evals.json` lists what each run must produce, plus phrases that should and should not trigger the skill. Run `/mvp tests/fixture` from the repo root and check the output against it.
