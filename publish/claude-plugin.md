@@ -14,9 +14,8 @@ Run it with `/mvp:mvp [project path or idea]`, or say `mvp this: [your idea]`.
 - `checker` agent — read-only, tests each failure story against your files
 - Runs model-agnostic; reads your project files, infers the rest
 
-## Claude Desktop (one-click)
-If you're on Claude Desktop, grab the .dxt from the repo releases and double-click it.
-See `claude-dxt.md` for the manifest.
+## Claude Desktop
+See `claude-dxt.md` to build the extension.
 
 ## Claude app
 Zip the `skills/mvp` folder, rename it `mvp.skill` and upload it as a skill. It is the same folder the plugin uses.

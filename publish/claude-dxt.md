@@ -1,21 +1,13 @@
-# MVP — install in Claude Desktop (DXT, one-click)
+# MVP — install in Claude Desktop (DXT)
 
 How YOU get MVP in Claude Desktop:
 
-## Install
-1. Download `mvp.dxt` from the repo's releases page
-2. Double-click it (or drag into Claude Desktop)
-3. One-click install — the `mvp` prompt is now available
-4. Trigger with: `mvp this: [your idea]`
-
-## What's in the .dxt
-- manifest.json (DXT manifest)
-- the MVP protocol as a prompt
-
-## Build the .dxt yourself (if no release yet)
+## Build and install
 Zip this folder's contents → rename to `mvp.dxt`:
 - manifest.json
-- SKILL.md (the protocol)
+- SKILL.md (the protocol, from `skills/mvp/`)
+
+Double-click `mvp.dxt` or drag it into Claude Desktop, then trigger with `mvp this: [your idea]`.
 
 The manifest:
 {

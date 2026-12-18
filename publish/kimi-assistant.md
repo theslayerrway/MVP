@@ -1,13 +1,8 @@
 # MVP — install in Kimi (Moonshot AI)
 
-How YOU get MVP in your Kimi app (Kimi has no public third-party store in 2026 — share-by-link is the path):
+How YOU get MVP in your Kimi app:
 
-## A) Open the shared assistant (if published)
-1. Open kimi.ai
-2. Open the "MVP — From Chat to Product" assistant link
-3. It loads in your Kimi app, ready to use
-
-## B) Build it yourself (paste this)
+## Build it yourself (paste this)
 1. kimi.ai → create assistant → set system prompt
 2. Name: MVP — From Chat to Product
 3. Paste the block below → Share (to get your own link)
