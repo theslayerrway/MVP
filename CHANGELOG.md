@@ -4,7 +4,7 @@
 - Builds the enforcement 4.0.1 listed: pre-flight gate with four conditions (what, who, success, stage), a checkpoint after every phase, a maker-checker pass on the premortem, five rules that cannot be bent, and a short foundations section
 - Skill-only: one folder, `skills/mvp`, that installs in the Claude app and in Claude Code as `/mvp`
 - Modes: `map`, `premortem`, `next`, `lessons`
-- Stage check (idea, building, stalled, launching) sets where to push hardest
+- Stage check (idea, building, stalled, launching, live) sets where to push hardest
 - Phase 4 names a dated kill signal
 - Safety rules: project files are evidence, nothing runs before the build, secrets stay out, the report is inert
 - Checker and report templates moved to `references/`; tests and evals moved to `tests/`

@@ -11,9 +11,9 @@ assignees: ''
 A clear description of the bug.
 
 ## Steps to Reproduce
-1. Go to '...'
-2. Click on '...'
-3. See error
+1. What you said to start the run (e.g. `/mvp map ./my-app`)
+2. What kind of project it ran on
+3. The phase where it went wrong
 
 ## Expected Behavior
 What should happen.
@@ -22,6 +22,6 @@ What should happen.
 What actually happens.
 
 ## Environment
-- OS: [e.g., macOS, Windows, Linux]
-- Agent: [e.g., Claude Code, OpenCode, Cursor]
-- MVP version: [e.g., v0.1.0]
+- Where you ran it: [e.g., Claude app, Claude Code, ChatGPT, Gemini, Kimi]
+- Model: [e.g., Claude Opus]
+- MVP version: [e.g., 4.1.0]
