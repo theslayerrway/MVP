@@ -8,7 +8,7 @@ One self-contained file: inline CSS, dark theme, no scripts, no external fonts, 
 
 Sections, in order:
 
-1. **Header** — project name, one-sentence what, who, success, stage, date.
+1. **Header** — project name (the project folder's name), one-sentence what, who, success, stage, date.
 2. **Synthesis** — most likely failure, most dangerous failure, hidden assumption, MVP line, chunks, verification, edge, guard, kill signal.
 3. **Gap table** — as in Phase 1, with the evidence column.
 4. **Failure stories** — one card each: title, story, assumption, warning signs, severity. Mark ship-blockers.
