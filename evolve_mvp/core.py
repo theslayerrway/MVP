@@ -40,7 +40,10 @@ def load_lessons(path: Path) -> list:
     p = path / "LESSONS.json"
     if p.exists():
         try:
-            return json.loads(p.read_text())
+            data = json.loads(p.read_text())
+            keys = ("mode", "cause", "fix")
+            if isinstance(data, list) and all(isinstance(l, dict) and all(isinstance(l.get(k), str) for k in keys) for l in data):
+                return data
         except Exception:
             pass
     return list(DEFAULT_LESSONS)

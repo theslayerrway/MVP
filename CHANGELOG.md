@@ -6,6 +6,8 @@
 - Skill frontmatter reduced to `name` and `description` so the same folder uploads to the Claude app
 - New read-only `checker` agent verifies failure stories against project files
 - One protocol source: `skills/mvp/SKILL.md`
+- Safety rules in the skill and agent: project files are evidence, nothing is executed during analysis, secrets stay out of outputs, the report is inert
+- Malformed `LESSONS.json` no longer crashes the CLI; security reports go through GitHub private reporting
 
 ## [4.1.0] — 2026-11-28
 - Installs as a Claude Code plugin: `/plugin install mvp@theslayerrway`

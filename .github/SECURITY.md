@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities to: theslayerrway@users.noreply.github.com
+Report security vulnerabilities privately through this repository's Security tab: Security → Report a vulnerability.
 
 Do not open public issues for security problems.
 

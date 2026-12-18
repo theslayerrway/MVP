@@ -19,6 +19,6 @@ If you're on Claude Desktop, grab the .dxt from the repo releases and double-cli
 See `claude-dxt.md` for the manifest.
 
 ## Claude app
-Upload `mvp.skill` from the repo releases as a skill. It is the same `skills/mvp` folder the plugin uses.
+Zip the `skills/mvp` folder, rename it `mvp.skill` and upload it as a skill. It is the same folder the plugin uses.
 
 Repo: https://github.com/theslayerrway/MVP

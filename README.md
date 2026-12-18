@@ -36,7 +36,7 @@ Modes: `/mvp:mvp map` (gap table only), `/mvp:mvp premortem` (stops after the fa
 The plugin ships the `mvp` skill and a read-only `checker` agent that tests every failure story against your files before you see it.
 
 **Claude app**
-Upload `mvp.skill` from the releases page as a skill.
+Zip the `skills/mvp` folder, rename it `mvp.skill` and upload it as a skill.
 
 **Any other AI**
 See `publish/` for ChatGPT, Gemini and Kimi.
