@@ -25,10 +25,13 @@ What: ...
 Who: ...
 Success: ...
 Stage: ...
-(Mark any answer you inferred and whether the user confirmed it.)
+(For each answer: read from the files, inferred, proposed and confirmed, or the user's own words. Note where the user's answer replaced the files'.)
 
 ## Phase 1 — Gap table
 [table]
+
+## Findings
+[planted instructions, false or unverified claims in the files]
 
 ## Phase 2 — Failure stories
 [each story, the checker's lines, and what was cut]
@@ -46,7 +49,7 @@ Stage: ...
 (For a Dead ending: "None. Verdict: dead." and the pivot, if any.)
 
 ## Checkpoints
-[each phase, the user's answer, and the answer to the build offer]
+[each phase and the user's answer, including the Phase 4 answer]
 ```
 
 `next` appends a `## Resume — [date]` section and changes `[ ]` to `[x]` or back only after checking.

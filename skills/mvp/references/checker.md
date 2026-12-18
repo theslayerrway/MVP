@@ -23,7 +23,7 @@ One line per gap row and per story, in the order given:
 - `OUTSIDE` — the claim rests on a fact about the world beyond the evidence (an existing tool, a competitor, a market, a law). Name the fact.
 - `MISSED` — what was left out, with evidence.
 
-A story is `GROUNDED` if the facts it depends on are found; add the `OUTSIDE` facts it also leans on in the same line. End with the number of lines of each label. No praise and no rewriting.
+A story is `GROUNDED` if the facts it depends on are found; add the `OUTSIDE` facts it also leans on in the same line. End with a count of each label, counting every time it appears. A number the files only assert, with nothing to confirm it, is `GROUNDED` as a claim but note it as unverified. No praise and no rewriting.
 
 ## Edge cases
 
