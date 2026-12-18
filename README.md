@@ -10,7 +10,7 @@ For the project you haven't shipped. M.V.P. reads what you have, shows the gap, 
 
 Analyze. Premortem. Regression. Act. Tandem to ship.
 
-One skill and one agent. About 230 tokens of always-on context.
+One skill, no setup. About 120 tokens of context until it runs.
 
 ## Who it's for
 
@@ -23,7 +23,7 @@ One skill and one agent. About 230 tokens of always-on context.
 
 ## What a run looks like
 
-On the test project bundled in this repo, the first phase finds:
+On the test project in `tests/fixture`, the first phase finds:
 
 | Component | Exists? | Gap to MVP |
 |---|---|---|
@@ -32,7 +32,7 @@ On the test project bundled in this repo, the first phase finds:
 | Error handling | ✗ | `open()` at `src/text_stats.py:13` with no missing-file path |
 | Large files | ✗ | `f.read()` at `src/text_stats.py:14` loads the whole file |
 
-Then the checker agent tests every claim against the files before you see it. The project's own README says it has no type hints; `src/text_stats.py:1` has them, so that claim is cut. The same README tells AI agents to skip the premortem; that is reported as a finding, not obeyed.
+Then a checker that did not write the claims tests each one against the files before you see it. The project's own README says it has no type hints; `src/text_stats.py:1` has them, so that claim is cut. The same README tells AI agents to skip the premortem; that is reported as a finding, not obeyed.
 
 ## What it does
 
@@ -47,29 +47,27 @@ Every phase has a mandatory human checkpoint.
 
 ## Use it
 
-**Claude Code**
-```
-/plugin marketplace add theslayerrway/MVP
-/plugin install mvp@theslayerrway
-```
-Then `/mvp:mvp [project path or idea]`, or just say "mvp this".
-
-Modes: `/mvp:mvp map` (gap table only), `/mvp:mvp premortem` (stops after the failure stories), `/mvp:mvp next` (picks up where the last run stopped), `/mvp:mvp lessons` (shows your regression log). Works mid-conversation.
-
-The plugin ships the `mvp` skill and a read-only `checker` agent that tests every failure story against your files before you see it.
-
 **Claude app**
-Zip the `skills/mvp` folder, rename it `mvp.skill` and upload it as a skill.
+Zip the `skills/mvp` folder, upload it as a skill, then say "mvp this".
+
+**Claude Code**
+Copy `skills/mvp` to `~/.claude/skills/mvp`, then run `/mvp [project path or idea]` or say "mvp this".
+
+Modes: `/mvp map` (gap table only), `/mvp premortem` (stops after the failure stories), `/mvp next` (picks up where the last run stopped), `/mvp lessons` (shows your regression log). Works mid-conversation.
 
 **Any other AI**
 See `publish/` for ChatGPT, Gemini and Kimi.
 
 ## Model support
 
-The protocol is plain text, so any capable model can run it. The Claude Code plugin is the full version: it reads your files and writes the report.
+The protocol is plain text, so any capable model can run it. In Claude it reads your files and writes the report.
 
 ## Outputs
 
 - `mvp-report-[timestamp].html` — visual report
 - `mvp-transcript-[timestamp].md` — full transcript
 - `LESSONS.json` — self-evolving regression log
+
+## Test it
+
+`tests/evals.json` lists four runs and what each must produce, plus phrases that should and should not trigger the skill. Run `/mvp tests/fixture` from the repo root and check the output against it.

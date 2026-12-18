@@ -32,5 +32,5 @@ before resubmitting.
 
 ## Security
 
-Report vulnerabilities to `theslayerrway@users.noreply.github.com`.
+Report vulnerabilities through this repository's Security tab: Security → Report a vulnerability.
 Do not open public issues for security problems.

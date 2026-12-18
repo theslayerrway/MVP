@@ -8,9 +8,9 @@ Install it where you already work.
 
 | Platform | Command / action |
 |----------|------------------|
-| Claude Code | `/plugin marketplace add theslayerrway/MVP` then `/plugin install mvp@theslayerrway` |
+| Claude Code | copy `skills/mvp` to `~/.claude/skills/mvp`, run `/mvp` |
 | Claude Desktop | build `mvp.dxt` with `claude-dxt.md`, double-click |
-| Claude app | zip `skills/mvp`, rename it `mvp.skill`, upload as a skill |
+| Claude app | zip `skills/mvp`, upload as a skill |
 | ChatGPT | paste `chatgpt-gpt.md` into a new GPT |
 | Gemini | paste `gemini-gem.md` into a new Gem |
 | Kimi | paste `kimi-assistant.md` into a new assistant |
@@ -24,7 +24,6 @@ The protocol is plain text. The same instructions drop into any frontend AI. No 
 ## Files
 
 - `chatgpt-gpt.md` — custom GPT
-- `claude-plugin.md` — Claude Code marketplace
 - `claude-dxt.md` — Claude Desktop extension
 - `gemini-gem.md` — Gemini Gem
 - `kimi-assistant.md` — Kimi assistant

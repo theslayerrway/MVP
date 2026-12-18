@@ -5,7 +5,7 @@ How YOU get MVP in Claude Desktop:
 ## Build and install
 Zip this folder's contents → rename to `mvp.dxt`:
 - manifest.json
-- SKILL.md (the protocol, from `skills/mvp/`)
+- SKILL.md and `references/` (the protocol, from `skills/mvp/`)
 
 Double-click `mvp.dxt` or drag it into Claude Desktop, then trigger with `mvp this: [your idea]`.
 
