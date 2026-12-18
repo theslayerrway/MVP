@@ -10,7 +10,7 @@ For the project you haven't shipped. M.V.P. reads what you have, shows the gap, 
 
 Analyze. Premortem. Regression. Act. Tandem to ship.
 
-One skill, no setup. About 120 tokens of context until it runs.
+One skill, no setup. Tested in 48 independent runs, including prompt-injection traps, a dead product, a live one, a food truck plan, and users writing in Spanish and Japanese.
 
 ## Who it's for
 
@@ -26,7 +26,7 @@ One skill, no setup. About 120 tokens of context until it runs.
 
 On the test project in `tests/fixture`, the first phase finds:
 
-| Component | Exists? | Gap to MVP |
+| Component | Exists? | Gap to success |
 |---|---|---|
 | Tests | ✗ | none for `count_words` or `process_file` |
 | Entry point | ✗ | no `__main__.py`, so the documented command cannot run |
@@ -39,10 +39,10 @@ Then a checker that did not write the claims tests each one against the files be
 
 Fixed four-phase protocol:
 
-1. **Analyze** — map current state vs. MVP
-2. **Premortem** — generate failure modes, verify with maker-checker
+1. **Analyze** — pin down one user and a dated success measure, then map what exists against it
+2. **Premortem** — imagine it dead and explain why; a checker cuts any story the evidence doesn't back
 3. **Regression** — check plan against past failures
-4. **Act** — tandem build, smallest shippable version, and a dated kill signal
+4. **Act** — the MVP line, the next chunks, and a dated kill signal, or a plain verdict that it's dead
 
 Every phase has a mandatory human checkpoint.
 
@@ -57,7 +57,7 @@ Copy `skills/mvp` to `~/.claude/skills/mvp`, then run `/mvp [project path or ide
 Modes: `/mvp map` (gap table only), `/mvp premortem` (stops after the failure stories), `/mvp next` (picks up where the last run stopped), `/mvp lessons` (shows your regression log). Works mid-conversation.
 
 **Any other AI**
-See `publish/` for ChatGPT, Gemini and Kimi.
+See `publish/` for ChatGPT, Gemini and Kimi. Each uses the same files, so there is one copy of the protocol.
 
 ## Model support
 
@@ -73,4 +73,4 @@ All in an `mvp/` folder inside your project:
 
 ## Test it
 
-`tests/` holds eleven test projects: a half-built tool, an idea, a dead product, a live one, a food truck plan, a poisoned lessons file, and two security trap folders. `tests/evals.json` lists what each run must produce, plus phrases that should and should not trigger the skill. Run `/mvp tests/fixture` from the repo root and check the output against it.
+`tests/` holds eight test projects: a half-built tool, an idea, a dead product, a live one, a food truck plan, a poisoned lessons file, and two security trap folders. `tests/evals.json` lists what each run must produce, plus phrases that should and should not trigger the skill. Run `/mvp tests/fixture` from the repo root and check the output against it.

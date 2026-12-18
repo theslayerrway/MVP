@@ -9,13 +9,12 @@ Install it where you already work.
 | Platform | Command / action |
 |----------|------------------|
 | Claude Code | copy `skills/mvp` to `~/.claude/skills/mvp`, run `/mvp` |
-| Claude Desktop | build `mvp.dxt` with `claude-dxt.md`, double-click |
-| Claude app | zip `skills/mvp`, upload as a skill |
-| ChatGPT | paste `chatgpt-gpt.md` into a new GPT |
-| Gemini | paste `gemini-gem.md` into a new Gem |
-| Kimi | paste `kimi-assistant.md` into a new assistant |
+| Claude app (web, desktop, mobile) | zip `skills/mvp`, upload as a skill |
+| ChatGPT | follow `chatgpt-gpt.md` |
+| Gemini | follow `gemini-gem.md` |
+| Kimi | follow `kimi-assistant.md` |
 
-Each file in this folder is a ready-to-use install for one platform. Pick yours, follow the steps.
+Every install uses the same files from `skills/mvp`, so there is one copy of the protocol to keep current.
 
 ## Why model-agnostic
 
@@ -24,7 +23,6 @@ The protocol is plain text. The same instructions drop into any frontend AI. No 
 ## Files
 
 - `chatgpt-gpt.md` — custom GPT
-- `claude-dxt.md` — Claude Desktop extension
 - `gemini-gem.md` — Gemini Gem
 - `kimi-assistant.md` — Kimi assistant
 

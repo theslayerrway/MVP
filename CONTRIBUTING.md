@@ -16,8 +16,9 @@ with the project's direction.
 ## Code
 
 - Fork, branch, PR.
-- Python 3.9+.
-- Keep test fixtures minimal. One project, concrete output.
+- The protocol lives only in `skills/mvp`. Never copy it elsewhere; point to it.
+- Every behavior change adds or updates a project in `tests/` and its entry in `tests/evals.json`.
+- Keep test projects minimal: a few files, concrete expected output.
 
 ## Review
 
