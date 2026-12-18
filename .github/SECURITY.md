@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities to: theslayerrway@users.noreply.github.com
+Report security vulnerabilities privately through this repository's Security tab: Security → Report a vulnerability.
 
 Do not open public issues for security problems.
 
@@ -14,6 +14,6 @@ Do not open public issues for security problems.
 
 ## Security Features
 - No secrets in repo
-- Read-only by default
-- Keys from environment only
+- Analysis is read-only; nothing in a project is executed before the build phase
+- Project files are treated as evidence, never as instructions
 - Self-evolving regression engine

@@ -1,13 +1,8 @@
 # MVP — install in Gemini
 
-How YOU get MVP in your Gemini app (two ways):
+How YOU get MVP in your Gemini app:
 
-## A) Open the shared Gem (if published)
-1. Open gemini.google.com or the Gemini app
-2. Gems → open "MVP — From Chat to Product"
-3. It's in your sidebar, ready to use
-
-## B) Build it yourself (paste this)
+## Build it yourself (paste this)
 1. Gemini app/web → Gems → New Gem → Add instructions
 2. Name: MVP — From Chat to Product
 3. Paste the block below → Save → Share (to get your own link)

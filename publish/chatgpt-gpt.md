@@ -1,13 +1,8 @@
 # MVP — install in ChatGPT
 
-How YOU get MVP in your ChatGPT (two ways):
+How YOU get MVP in your ChatGPT:
 
-## A) From the GPT Store (if published)
-1. Open chatgpt.com → left sidebar → Explore GPTs
-2. Search "MVP — From Chat to Product"
-3. Open it → it's in your sidebar, ready to use
-
-## B) Build it yourself (paste this)
+## Build it yourself (paste this)
 1. ChatGPT → Explore GPTs → Create a GPT → Configure
 2. Paste the block below into the Instructions box
 3. Name: MVP — From Chat to Product
