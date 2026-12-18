@@ -29,9 +29,14 @@ Every phase has a mandatory human checkpoint.
 /plugin marketplace add theslayerrway/MVP
 /plugin install mvp@theslayerrway
 ```
-Then `/mvp:run [project path or idea]`, or just say "mvp this".
+Then `/mvp:mvp [project path or idea]`, or just say "mvp this".
 
-Modes: `/mvp:run map` (gap table only), `/mvp:run premortem` (stops after the failure stories), `/mvp:run lessons` (shows your regression log). Works mid-conversation.
+Modes: `/mvp:mvp map` (gap table only), `/mvp:mvp premortem` (stops after the failure stories), `/mvp:mvp lessons` (shows your regression log). Works mid-conversation.
+
+The plugin ships the `mvp` skill and a read-only `checker` agent that tests every failure story against your files before you see it.
+
+**Claude app**
+Upload `mvp.skill` from the releases page as a skill.
 
 **Any other AI**
 See `publish/` for ChatGPT, Gemini and Kimi.

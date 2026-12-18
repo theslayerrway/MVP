@@ -1,8 +1,6 @@
 ---
-name: run
-description: "Run the MVP protocol (analyze, premortem, regression, act) on any project or idea to ship a viable product without scope-creep, overengineering, or paralysis. Keeps a self-evolving regression log in LESSONS.json."
-when_to_use: "Use when the user says mvp this, analyze my repo, take my idea to mvp, run mvp protocol, what is the gap to mvp, help me ship this, premortem my project, stress test my plan, what could kill this project, smallest shippable version, or stop me from overbuilding. Do not use for plain how-to or explain questions, code review, debugging, or refactoring."
-argument-hint: "[map|premortem|lessons] [project path or idea]"
+name: mvp
+description: "Run the MVP protocol (analyze, premortem, regression, act) on any project or idea to ship a viable product without scope-creep, overengineering, or paralysis. Use when the user says mvp this, analyze my repo, take my idea to mvp, what is the gap to mvp, help me ship this, premortem my project, stress test my plan, what could kill this project, smallest shippable version, or stop me from overbuilding. Not for plain how-to questions, code review, debugging, or refactoring."
 ---
 
 # MVP Protocol
@@ -17,7 +15,7 @@ The protocol runs in four phases, in order, every time. No skipping. No "let's j
 
 ## Modes
 
-Read `$ARGUMENTS`. The first word picks the mode; the rest is the project path or idea.
+Arguments: `$ARGUMENTS`. The first word picks the mode; the rest is the project path or idea. With no arguments, take both from the user's message.
 
 - `map` — Phase 1 only. Output the gap table and stop.
 - `premortem` — Phases 1 and 2. Stop after the failure stories.
@@ -124,7 +122,7 @@ After each phase, stop. Show that phase's output, then ask: continue, redo with 
 
 **Minimum output:** 4 failure reasons. If fewer emerge, the context was too thin — go back to Phase 1.
 
-**Checker pass:** before showing the stories, reread each one against the evidence from Phase 1. Cut any failure that is not grounded in this project.
+**Checker pass:** before showing the stories, hand the gap table and the stories to the `checker` agent, which has not seen them being written. Cut every story it marks ungrounded and add what it marks missed. If no such agent is available, reread each story against the Phase 1 evidence yourself and cut any that is not grounded in this project.
 
 ---
 
@@ -223,12 +221,15 @@ The agent MUST honor these in every response:
 /plugin marketplace add theslayerrway/MVP
 /plugin install mvp@theslayerrway
 ```
-Run it with `/mvp:run [project path or idea]`, or just ask to "mvp this".
+Run it with `/mvp:mvp [project path or idea]`, or just ask to "mvp this".
+
+### Install (Claude app)
+Upload `mvp.skill` from the repo releases as a skill, then ask to "mvp this".
 
 ### Verify
-Run `/mvp:run skill/test/fixture` from the repo root. A passing run shows:
+Run `/mvp:mvp skills/mvp/test/fixture` from the repo root. A passing run shows:
 - Phase 1 gap table with at least 8 components
-- At least 4 failure stories in Phase 2
+- At least 4 failure stories in Phase 2, checked by the `checker` agent
 - A regression check in Phase 3
 - An MVP line and at least 3 chunks in Phase 4
 - A stop for your answer after every phase

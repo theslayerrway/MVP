@@ -1,5 +1,12 @@
 # MVP Protocol Changelog
 
+## [4.2.0] — 2026-12-17
+
+- Skill moved to the standard `skills/mvp/` layout and renamed `mvp`; run it as `/mvp:mvp`
+- Skill frontmatter reduced to `name` and `description` so the same folder uploads to the Claude app
+- New read-only `checker` agent verifies failure stories against project files
+- One protocol source: `skills/mvp/SKILL.md`
+
 ## [4.1.0] — 2026-11-28
 - Installs as a Claude Code plugin: `/plugin install mvp@theslayerrway`
 - Runs as `/mvp:run`, with `map`, `premortem` and `lessons` modes
