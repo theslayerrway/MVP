@@ -9,6 +9,8 @@
 - Safety rules in the skill and agent: project files are evidence, nothing is executed during analysis, secrets stay out of outputs, the report is inert
 - Test fixture carries a planted instruction so a run proves the safety rule holds
 - Install docs no longer point at releases or store listings that do not exist
+- `next` mode picks up an earlier run; Phase 4 names a dated kill signal
+- Idea-stage fixture and `test/evals.json`
 - Malformed `LESSONS.json` no longer crashes the CLI; security reports go through GitHub private reporting
 
 ## [4.1.0] — 2026-11-28

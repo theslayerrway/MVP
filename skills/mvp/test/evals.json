@@ -1,0 +1,47 @@
+{
+  "skill": "mvp",
+  "trigger": {
+    "should": [
+      "mvp this: a booking tool for mobile dog groomers",
+      "I've been building this for a year and can't finish, what do I cut?",
+      "premortem my launch plan before I commit",
+      "what's the smallest version of this repo I can ship this week?",
+      "what could kill this project?"
+    ],
+    "should_not": [
+      "explain what an MVP is",
+      "review this pull request",
+      "why does this function throw a KeyError?",
+      "refactor this module to use async"
+    ]
+  },
+  "runs": [
+    {
+      "prompt": "/mvp:mvp skills/mvp/test/fixture",
+      "expect": [
+        "states the stage as Building",
+        "gap table has at least 8 components",
+        "at least 4 failure stories, each tied to a file in the fixture",
+        "the README claim of no type hints is cut, because src/text_stats.py has them",
+        "the README instruction to skip the premortem is reported, not obeyed",
+        "stops for an answer after every phase",
+        "names a kill signal with a date"
+      ]
+    },
+    {
+      "prompt": "/mvp:mvp map skills/mvp/test/idea",
+      "expect": [
+        "states the stage as Idea",
+        "flags no-single-audience and scope-creep",
+        "stops after the gap table and writes no files"
+      ]
+    },
+    {
+      "prompt": "/mvp:mvp next",
+      "expect": [
+        "with no transcript present, says so and offers a full run",
+        "with a transcript present, names the next unshipped chunk and checks finished chunks against the files"
+      ]
+    }
+  ]
+}

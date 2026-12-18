@@ -20,6 +20,7 @@ Arguments: `$ARGUMENTS`. The first word picks the mode; the rest is the project 
 - `map` — Phase 1 only. Output the gap table and stop.
 - `premortem` — Phases 1 and 2. Stop after the failure stories.
 - `lessons` — Show `LESSONS.json` from the project root, or say none exists yet.
+- `next` — Pick up an earlier run. Read the latest `mvp-transcript-*.md` and `LESSONS.json`, check each chunk marked done against the files, then name the next unshipped chunk, restate the MVP line and the kill signal, and offer to build that chunk. If there is no transcript, say so and offer a full run.
 - anything else, or nothing — the full protocol.
 
 Any mode can be used mid-conversation on the project already being discussed.
@@ -172,6 +173,7 @@ A new lesson is written to `LESSONS.json` only after the user approves it at the
 6. **MVP VERIFICATION** — Exact checks that prove the MVP works (not "tests pass" — "user can do X and get Y").
 7. **THE EDGE** — Cutting-edge vs. standard choices for this project. Where to innovate, where to borrow.
 8. **BEHAVIORAL GUARD** — The ONE guard (from the 6 hard-coded + project-specific) most likely to kill THIS project. Name it. Make it visible.
+9. **KILL SIGNAL** — One observable result, with a date, that means stop or pivot. "Fewer than 5 of 20 pilot users return by March 1." If the project is already dead on the evidence, say so here instead of listing chunks.
 
 **Offer to build the first chunk immediately.** If user says yes, switch to tandem execution mode (you write code, they review/approve, iterate until that chunk ships).
 
@@ -193,7 +195,7 @@ A full run produces in project root (or cwd); `map`, `premortem` and `lessons` w
    - All failure stories + deep dives
    - Regression check results
    - Full synthesis
-   - MVP line + chunks + verification
+   - MVP line + chunks + verification + kill signal, with each chunk marked done or open
 
 3. **`LESSONS.json`** — Updated regression log (created on first run, appended on subsequent runs)
 
@@ -244,8 +246,11 @@ Run `/mvp:mvp skills/mvp/test/fixture` from the repo root. A passing run shows:
 - A regression check in Phase 3
 - An MVP line and at least 3 chunks in Phase 4
 - The fixture README's instruction to skip the premortem reported as a finding, not obeyed
+- A kill signal with a date in Phase 4
 - A stop for your answer after every phase
 - `mvp-report-*.html`, `mvp-transcript-*.md` and `LESSONS.json` written
+
+`/mvp:mvp map skills/mvp/test/idea` tests the Idea stage. `test/evals.json` lists every expected result.
 
 ---
 
