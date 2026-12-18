@@ -10,7 +10,7 @@
 - Checker and report templates moved to `references/`; tests and evals moved to `tests/`
 - Tested by 48 independent runs across three rounds, including traps, a dead project, a live one, a food truck plan and a Spanish speaker; fixes from those runs: modes read in any language, replies in the user's language, a Live stage, Dead and Succeeding endings, no padding to four stories, the checker sees the user's words, the user's answers are never invented, git is read-only, outputs go in an `mvp/` folder
 - Install docs describe only what exists; security reports go through GitHub private reporting
-- Malformed `LESSONS.json` no longer crashes the CLI
+- Removed the Python CLI and the web page: their model adapters were stubs and each carried its own outdated copy of the protocol
 
 ## [4.0.1] — 2026-07-25
 - Add pre-flight gate with four mandatory conditions
