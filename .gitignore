@@ -6,7 +6,7 @@ build/
 dist/
 .eggs/
 
-# Secrets (Tier0: never commit)
+# Secrets
 .env
 *.key
 credentials*
